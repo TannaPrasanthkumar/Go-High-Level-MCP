@@ -1,0 +1,15 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "python server.py"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[[services]]
+name = "groq-ghl-mcp"
+
+[services.variables]
+PORT = "8000"
+HOST = "0.0.0.0"
+MCP_TRANSPORT = "streamable-http"
