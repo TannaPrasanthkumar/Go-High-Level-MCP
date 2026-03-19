@@ -5,7 +5,6 @@ Handles all REST calls to the GHL v2 API for lead/contact operations.
 
 import os
 import httpx
-from typing import Optional
 
 
 GHL_BASE_URL = "https://services.leadconnectorhq.com"

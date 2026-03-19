@@ -4,17 +4,19 @@ Groq + GoHighLevel MCP Server
 A FastMCP server that connects Groq's fast LLM inference with the
 GoHighLevel CRM to power AI-assisted sales workflows.
 
-Deployed as a stateless HTTP server on Vercel.
+Deployed as a persistent HTTP server on Railway.
 
 Tools available:
-  - get_contact          → Fetch a GHL lead by ID
-  - search_contacts      → Search leads by name/email/phone
-  - qualify_lead         → AI score + tier a lead using Groq
-  - full_qualify_and_tag → Qualify + auto-tag + add note in one shot
-  - update_lead_tags     → Manually update tags on a GHL contact
+  - get_ghl_contact        → Fetch a GHL lead by ID
+  - search_ghl_contacts    → Search leads by name/email/phone
+  - qualify_lead           → AI score + tier a lead using Groq
+  - full_qualify_and_tag   → Qualify + auto-tag + add note in one shot
+  - update_lead_tags       → Manually update tags on a GHL contact
   - add_qualification_note → Add a note to a GHL contact timeline
 """
 
+import os
+import uvicorn
 from fastmcp import FastMCP
 from tools import (
     get_contact,
@@ -288,8 +290,6 @@ async def add_qualification_note(contact_id: str, note: str) -> dict:
 # ─── Entry Point (Railway + Local) ───────────────────────────────────────────
 
 if __name__ == "__main__":
-    import os
-
     transport = os.environ.get("MCP_TRANSPORT", "streamable-http")
     port = int(os.environ.get("PORT", 8000))  # Railway injects PORT automatically
     host = os.environ.get("HOST", "0.0.0.0")
@@ -298,10 +298,7 @@ if __name__ == "__main__":
         # Local testing with MCP Inspector
         mcp.run(transport="stdio")
     else:
-        # Railway / production: persistent HTTP server
+        # Railway / production — use uvicorn directly for reliable host/port binding
         print(f"🚀 Starting Groq-GHL MCP Server on {host}:{port}")
-        mcp.run(
-            transport="streamable-http",
-            host=host,
-            port=port,
-        )
+        app = mcp.http_app(transport="streamable-http")
+        uvicorn.run(app, host=host, port=port)

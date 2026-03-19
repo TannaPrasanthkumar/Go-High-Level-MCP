@@ -50,7 +50,7 @@ groq-ghl-mcp/
 ### 1. Clone & Install Locally
 
 ```bash
-git clone https://github.com//groq-ghl-mcp
+git clone https://github.com/TannaPrasanthkumar/Go-High-Level-MCP
 cd groq-ghl-mcp
 pip install -r requirements.txt
 ```
